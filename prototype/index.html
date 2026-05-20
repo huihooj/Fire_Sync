@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FireSync Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="phone" aria-live="polite">
+      <section id="screen-login" class="screen active">
+        <div class="brand-block">
+          <div class="mark" aria-hidden="true"></div>
+          <h1>Firesync</h1>
+        </div>
+        <div class="panel auth-panel">
+          <div class="segmented">
+            <button class="seg active" type="button">Sign in</button>
+            <button class="seg" type="button">Sign up</button>
+          </div>
+          <label>
+            <span>Username / email</span>
+            <input id="login-email" autocomplete="username" value="andy@firesync.demo" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="login-password" type="password" autocomplete="current-password" value="demo" />
+          </label>
+          <button id="btn-sign-in" class="primary wide">Sign in</button>
+          <p id="login-message" class="message"></p>
+        </div>
+      </section>
+
+      <section id="screen-role" class="screen">
+        <header class="topbar"><div class="mark small"></div><strong>Firesync</strong></header>
+        <div class="panel role-panel">
+          <h2>Choose your role</h2>
+          <p>Select your primary function to continue.</p>
+          <button id="btn-role-member" class="option" type="button">Member</button>
+          <button id="btn-role-captain" class="option" type="button">Captain</button>
+          <p id="role-message" class="message"></p>
+        </div>
+      </section>
+
+      <section id="screen-captain-id" class="screen">
+        <header class="topbar"><button class="icon-btn" data-screen="screen-role" aria-label="Back">‹</button><strong>Firesync</strong></header>
+        <div class="panel role-panel">
+          <h2>Enter your captain ID</h2>
+          <label>
+            <span>Captain's ID</span>
+            <input id="captain-id" inputmode="numeric" placeholder="Enter ID number" />
+          </label>
+          <button id="btn-captain-enter" class="primary">Enter</button>
+          <p id="captain-message" class="message"></p>
+        </div>
+      </section>
+
+      <section id="screen-volunteer-home" class="screen">
+        <header class="topbar"><strong>Firesync</strong><span class="pill">Member</span></header>
+        <div class="content">
+          <section class="card row between">
+            <div>
+              <h2>My Availability</h2>
+              <p id="volunteer-status">Status: Available</p>
+            </div>
+            <button id="btn-toggle-availability" class="ghost">Change</button>
+          </section>
+          <button id="btn-report-incident" class="primary wide">Report incident</button>
+          <section>
+            <div class="section-title"><h2>Current incidents</h2><button class="icon-btn" id="btn-refresh-member" aria-label="Refresh">↻</button></div>
+            <div id="member-incidents" class="stack"></div>
+          </section>
+          <section class="card metrics">
+            <h2>Monthly contributions</h2>
+            <div><strong>12</strong><span>Responses</span></div>
+            <div><strong>8h</strong><span>Training</span></div>
+          </section>
+        </div>
+        <nav class="bottom-nav">
+          <button data-screen="screen-volunteer-home" class="active">Home</button>
+          <button data-screen="screen-equipment">Equipment</button>
+          <button data-screen="screen-training">Training</button>
+          <button data-screen="screen-profile">Profile</button>
+        </nav>
+      </section>
+
+      <section id="screen-incident-report" class="screen">
+        <header class="topbar"><button class="icon-btn" data-screen="screen-volunteer-home" aria-label="Back">‹</button><strong>New incident report</strong></header>
+        <div class="content form-scroll">
+          <section class="card">
+            <h2>Incident details</h2>
+            <label><span>Incident ID</span><input id="incident-id" readonly /></label>
+            <div class="two-col">
+              <label><span>Date</span><input id="incident-date" readonly /></label>
+              <label><span>Time</span><input id="incident-time" readonly /></label>
+            </div>
+          </section>
+          <section class="card">
+            <h2>Classification</h2>
+            <label><span>Incident type</span><select id="incident-type"></select></label>
+            <label><span>Fire class</span><select id="fire-class"></select></label>
+          </section>
+          <section class="card">
+            <h2>Location</h2>
+            <button id="btn-use-gps" class="ghost wide" type="button">Use GPS location</button>
+            <p id="gps-readout" class="subtle">GPS not captured yet.</p>
+            <label><span>Manual location fallback</span><input id="location-text" placeholder="Street, landmark, or map reference" /></label>
+          </section>
+          <section class="card">
+            <h2>Description</h2>
+            <label><span>Incident description</span><textarea id="incident-description" rows="5" placeholder="Provide detailed observations upon arrival..."></textarea></label>
+          </section>
+          <button id="btn-confirm-incident" class="primary wide">Confirm</button>
+          <p id="incident-message" class="message"></p>
+        </div>
+      </section>
+
+      <section id="screen-assignments" class="screen">
+        <header class="topbar"><button class="icon-btn" data-screen="screen-volunteer-home" aria-label="Back">‹</button><strong>My assignments</strong></header>
+        <div class="content"><div id="assignment-list" class="stack"></div></div>
+      </section>
+
+      <section id="screen-captain-home" class="screen">
+        <header class="topbar"><strong>Firesync</strong><span class="pill">Captain</span></header>
+        <div class="content">
+          <section class="card">
+            <h2>Roster Summary</h2>
+            <p>Current station personnel status</p>
+            <div class="summary-grid">
+              <div><strong id="count-available">0</strong><span>Available</span></div>
+              <div><strong id="count-unavailable">0</strong><span>Unavailable</span></div>
+              <div><strong id="count-responding">0</strong><span>Responding</span></div>
+            </div>
+          </section>
+          <section>
+            <div class="section-title"><h2>Current incident</h2><button class="ghost small-btn">View Map</button></div>
+            <div id="captain-incidents" class="stack"></div>
+          </section>
+        </div>
+        <nav class="bottom-nav">
+          <button data-screen="screen-captain-home" class="active">Home</button>
+          <button data-screen="screen-equipment">Equipment</button>
+          <button data-screen="screen-training">Training</button>
+          <button data-screen="screen-profile">Profile</button>
+        </nav>
+      </section>
+
+      <section id="screen-incident-detail" class="screen">
+        <header class="topbar"><button class="icon-btn" data-screen="screen-captain-home" aria-label="Back">‹</button><strong>Incident Roster</strong></header>
+        <div class="content">
+          <section class="card">
+            <h2>Information</h2>
+            <dl id="incident-info"></dl>
+          </section>
+          <section class="card">
+            <h2>Assigned volunteers</h2>
+            <div id="roster-list" class="stack"></div>
+          </section>
+          <button id="btn-change-roster" class="primary wide">Change roster</button>
+        </div>
+      </section>
+
+      <section id="screen-assign-volunteers" class="screen">
+        <header class="topbar"><button class="icon-btn" data-screen="screen-captain-home" aria-label="Back">‹</button><strong>Assigning volunteers</strong></header>
+        <div class="content">
+          <input id="volunteer-search" class="search" placeholder="Search by name or role..." />
+          <div class="status-tabs">
+            <span id="available-tab">0 Available</span>
+            <span id="responding-tab">0 Responding</span>
+            <span id="unavailable-tab">0 Unavailable</span>
+          </div>
+          <div id="assignable-list" class="stack"></div>
+          <section class="card">
+            <label><span>Assigned role</span><select id="assigned-role"></select></label>
+            <label><span>Equipment</span><select id="equipment-select"></select></label>
+            <button id="btn-deploy" class="primary wide">Deploy</button>
+            <p id="deploy-message" class="message"></p>
+          </section>
+        </div>
+      </section>
+
+      <section id="screen-equipment" class="screen">
+        <header class="topbar"><button class="icon-btn back-home" aria-label="Back">‹</button><strong>Equipment</strong></header>
+        <div class="content"><div id="equipment-list" class="stack"></div></div>
+      </section>
+
+      <section id="screen-training" class="screen">
+        <header class="topbar"><button class="icon-btn back-home" aria-label="Back">‹</button><strong>Training</strong></header>
+        <div class="content">
+          <section class="card"><h2>Training</h2><p>Safety refreshers and incident command drills are ready for the next roster cycle.</p></section>
+        </div>
+      </section>
+
+      <section id="screen-profile" class="screen">
+        <header class="topbar"><button class="icon-btn back-home" aria-label="Back">‹</button><strong>Profile</strong></header>
+        <div class="content">
+          <section class="card"><h2 id="profile-name">Profile</h2><p id="profile-role"></p></section>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

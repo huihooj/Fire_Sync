@@ -1,0 +1,6 @@
+Title,EquipmentID,Name,Type,ServiceStatus,AssignedIncidentID,LastChecked,Notes
+Engine 2,E-001,Engine 2,Vehicle,InService,,2026-05-20T08:30:00,Ready
+Rescue 1,E-002,Rescue 1,Vehicle,InService,,2026-05-20T08:20:00,Ready
+Pump Kit A,E-003,Pump Kit A,Pump,InService,,2026-05-20T08:10:00,Ready
+Thermal Camera,E-004,Thermal Camera,Tool,OutOfService,,2026-05-19T16:00:00,Battery fault
+Radio Pack 4,E-005,Radio Pack 4,Radio,InService,,2026-05-20T08:00:00,Ready

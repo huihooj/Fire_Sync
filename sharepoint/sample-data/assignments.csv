@@ -1,0 +1,3 @@
+Title,AssignmentID,IncidentID,VolunteerID,AssignedRole,ResponseStatus,AssignedAt,EquipmentID
+ASG-001,ASG-001,INC-26-03,V-002,Driver,Accepted,2026-05-20T14:05:00,E-001
+ASG-002,ASG-002,INC-26-03,V-003,Search and Rescue,Pending,2026-05-20T14:06:00,E-005

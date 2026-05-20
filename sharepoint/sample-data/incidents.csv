@@ -1,0 +1,3 @@
+Title,IncidentID,Type,FireClass,GPSLat,GPSLng,LocationText,Description,ReportedBy,Status,CreatedAt
+INC-26-03,INC-26-03,Structure Fire,A,-33.8688,151.2093,"123 Maple St, Industrial Park","Smoke visible from rear loading bay.",V-001,Active,2026-05-20T14:02:00
+INC-26-02,INC-26-02,Medical Assist,A,-33.8700,151.2100,"45 Oak Ave, Unit 2B","Resident requires assistance.",V-001,Closed,2026-05-20T12:45:00

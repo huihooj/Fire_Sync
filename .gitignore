@@ -1,0 +1,14 @@
+# Local/editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Generated packages that can be recreated or exported separately
+*.msapp
+*.zip
+
+# Node/package scratch space if prototype tooling is added later
+node_modules/
+dist/
+.cache/

@@ -1,0 +1,76 @@
+{
+  "project": "FireSync",
+  "backend": "SharePoint Lists",
+  "lists": [
+    {
+      "name": "Users",
+      "description": "Maps Microsoft signed-in users to FireSync roles.",
+      "columns": [
+        { "name": "Title", "type": "Single line of text", "required": true, "notes": "Use DisplayName for SharePoint default title." },
+        { "name": "UserID", "type": "Single line of text", "required": true },
+        { "name": "DisplayName", "type": "Single line of text", "required": true },
+        { "name": "Email", "type": "Single line of text", "required": true },
+        { "name": "Role", "type": "Choice", "required": true, "choices": ["Volunteer", "Captain"] },
+        { "name": "LinkedVolunteerID", "type": "Single line of text", "required": false }
+      ]
+    },
+    {
+      "name": "Volunteers",
+      "description": "Roster and capability profile for brigade volunteers.",
+      "columns": [
+        { "name": "Title", "type": "Single line of text", "required": true, "notes": "Use volunteer name for SharePoint default title." },
+        { "name": "VolunteerID", "type": "Single line of text", "required": true },
+        { "name": "Name", "type": "Single line of text", "required": true },
+        { "name": "Phone", "type": "Single line of text", "required": false },
+        { "name": "Skills", "type": "Multiple lines of text", "required": false },
+        { "name": "Certifications", "type": "Multiple lines of text", "required": false },
+        { "name": "Availability", "type": "Choice", "required": true, "choices": ["Available", "Unavailable"] }
+      ]
+    },
+    {
+      "name": "Incidents",
+      "description": "Operational incident records created by volunteers.",
+      "columns": [
+        { "name": "Title", "type": "Single line of text", "required": true, "notes": "Use IncidentID." },
+        { "name": "IncidentID", "type": "Single line of text", "required": true },
+        { "name": "Type", "type": "Choice", "required": true, "choices": ["Structure Fire", "Bushfire", "Vehicle Accident", "Medical Assist", "Other"] },
+        { "name": "FireClass", "type": "Choice", "required": true, "choices": ["A", "B", "C", "D", "E", "F"] },
+        { "name": "GPSLat", "type": "Number", "required": false },
+        { "name": "GPSLng", "type": "Number", "required": false },
+        { "name": "LocationText", "type": "Single line of text", "required": false },
+        { "name": "Description", "type": "Multiple lines of text", "required": true },
+        { "name": "ReportedBy", "type": "Single line of text", "required": true },
+        { "name": "Status", "type": "Choice", "required": true, "choices": ["Open", "Active", "Resolving", "Closed"] },
+        { "name": "CreatedAt", "type": "Date and Time", "required": true }
+      ]
+    },
+    {
+      "name": "Assignments",
+      "description": "Links incidents, volunteers, roles, equipment, and response state.",
+      "columns": [
+        { "name": "Title", "type": "Single line of text", "required": true, "notes": "Use AssignmentID." },
+        { "name": "AssignmentID", "type": "Single line of text", "required": true },
+        { "name": "IncidentID", "type": "Single line of text", "required": true },
+        { "name": "VolunteerID", "type": "Single line of text", "required": true },
+        { "name": "AssignedRole", "type": "Choice", "required": true, "choices": ["Driver", "Pump Operator", "First Responder", "Search and Rescue", "Scene Command", "Exterior Support", "Electrician"] },
+        { "name": "ResponseStatus", "type": "Choice", "required": true, "choices": ["Pending", "Accepted", "Declined"] },
+        { "name": "AssignedAt", "type": "Date and Time", "required": true },
+        { "name": "EquipmentID", "type": "Single line of text", "required": false }
+      ]
+    },
+    {
+      "name": "Equipment",
+      "description": "Operational gear status and assignment guardrail.",
+      "columns": [
+        { "name": "Title", "type": "Single line of text", "required": true, "notes": "Use equipment name." },
+        { "name": "EquipmentID", "type": "Single line of text", "required": true },
+        { "name": "Name", "type": "Single line of text", "required": true },
+        { "name": "Type", "type": "Choice", "required": true, "choices": ["Vehicle", "Pump", "Radio", "PPE", "Tool", "Medical"] },
+        { "name": "ServiceStatus", "type": "Choice", "required": true, "choices": ["InService", "OutOfService"] },
+        { "name": "AssignedIncidentID", "type": "Single line of text", "required": false },
+        { "name": "LastChecked", "type": "Date and Time", "required": false },
+        { "name": "Notes", "type": "Multiple lines of text", "required": false }
+      ]
+    }
+  ]
+}
