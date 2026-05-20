@@ -1,0 +1,285 @@
+Incident_info As screen:
+    ContentLanguage: =""
+    Fill: =RGBA(234, 234, 234, 1)
+    LoadingSpinnerColor: =RGBA(164, 38, 44, 1)
+
+    BackICon_2 As icon:
+        BorderColor: =RGBA(89, 0, 0, 1)
+        DisabledBorderColor: =RGBA(166, 166, 166, 1)
+        DisabledColor: =RGBA(244, 244, 244, 1)
+        Icon: =Icon.ArrowLeft
+        OnSelect: =Navigate('Volunteer Homepage',ScreenTransition.Fade)
+        X: =36
+        Y: =48
+        ZIndex: =1
+
+    Label3 As label:
+        BorderColor: =RGBA(89, 0, 0, 1)
+        Color: =RGBA(139, 0, 0, 1)
+        DisabledColor: =RGBA(166, 166, 166, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =37
+        Text: ="NOW ENROLLING"
+        Width: =560
+        X: =36
+        Y: =138
+        ZIndex: =2
+
+    Label7 As label:
+        BorderColor: =RGBA(89, 0, 0, 1)
+        Color: =RGBA(0, 0, 0, 1)
+        DisabledColor: =RGBA(166, 166, 166, 1)
+        Height: =56
+        Size: =18
+        Text: ="Review your current deployment status."
+        Width: =560
+        X: =36
+        Y: =208
+        ZIndex: =3
+
+    InfoDashboard As groupContainer.horizontalAutoLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: |
+            =RGBA(245, 245, 245, 1)
+        Height: =435
+        LayoutAlignItems: =LayoutAlignItems.Center
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =10
+        LayoutGridColumnMinWidth: =0
+        LayoutGridColumns: =6
+        LayoutGridRowMinHeight: =0
+        LayoutGridRows: =6
+        LayoutMode: =LayoutMode.Auto
+        maximumHeight: =11360
+        maximumWidth: =640
+        PaddingBottom: =8
+        PaddingLeft: =8
+        PaddingRight: =8
+        PaddingTop: =8
+        RadiusBottomLeft: =40
+        RadiusBottomRight: =40
+        RadiusTopLeft: =40
+        RadiusTopRight: =40
+        Width: =556
+        X: =35
+        Y: =294
+        ZIndex: =5
+
+        Label8 As label:
+            BorderColor: =RGBA(89, 0, 0, 1)
+            Color: =RGBA(116, 116, 116, 1)
+            DisabledColor: =RGBA(166, 166, 166, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =70
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            PaddingLeft: =30
+            Size: =18
+            Text: ="          INFORMATION"
+            Width: =Parent.Width
+            ZIndex: =1
+
+        Label10 As label:
+            BorderColor: =RGBA(89, 0, 0, 1)
+            Color: =RGBA(0, 0, 0, 1)
+            DisabledColor: =RGBA(166, 166, 166, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =70
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            PaddingLeft: =25
+            Size: =21
+            Text: ="Incident ID                   " & Coalesce(SelectedIncident.IncidentID.Value, "-")
+            Width: =Parent.Width
+            ZIndex: =2
+
+        Container3 As groupContainer.horizontalAutoLayoutContainer:
+            FillPortions: =0
+            Height: =70
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =25
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Width: =Parent.Width
+            ZIndex: =3
+
+            Label11 As label:
+                BorderColor: =RGBA(89, 0, 0, 1)
+                Color: =RGBA(0, 0, 0, 1)
+                DisabledColor: =RGBA(166, 166, 166, 1)
+                FontWeight: =FontWeight.Semibold
+                Height: =70
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                Size: =21
+                Text: ="Incident Status"
+                Width: =Parent.Width/ 2
+                ZIndex: =1
+
+            ResolvingLogo As groupContainer.manualLayoutContainer:
+                AlignInContainer: =AlignInContainer.SetByContainer
+                DropShadow: =DropShadow.Light
+                FillPortions: =0
+                Height: =40
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                RadiusBottomLeft: =50
+                RadiusBottomRight: =50
+                RadiusTopLeft: =50
+                RadiusTopRight: =50
+                Width: =200
+                ZIndex: =2
+
+                "'Background color' As rectangle":
+                    BorderColor: =RGBA(89, 0, 0, 1)
+                    Fill: =Switch(Coalesce(LookUp(Incident_1, ID = SelectedIncident.IncidentID.Id).Status.Value, "Active"), "Resolved", RGBA(120, 120, 120, 1), "Active", RGBA(164, 38, 44, 1), RGBA(139, 0, 0, 1))
+                    Height: =40
+                    Width: =250
+                    ZIndex: =1
+
+                Label12 As label:
+                    Align: =Align.Center
+                    BorderColor: =RGBA(89, 0, 0, 1)
+                    Color: =RGBA(255, 255, 255, 1)
+                    DisabledColor: =RGBA(166, 166, 166, 1)
+                    FontWeight: =FontWeight.Bold
+                    Size: =15
+                    Text: ="    " & Upper(Coalesce(LookUp(Incident_1, ID = SelectedIncident.IncidentID.Id).Status.Value, "ACTIVE"))
+                    Width: =214
+                    ZIndex: =2
+
+                Icon2 As icon.Sync:
+                    BorderColor: =RGBA(89, 0, 0, 1)
+                    Color: =RGBA(255, 255, 255, 1)
+                    DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                    DisabledColor: =RGBA(244, 244, 244, 1)
+                    Height: =40
+                    Icon: =Icon.Sync
+                    Width: =28
+                    X: =15
+                    ZIndex: =3
+
+        Label13 As label:
+            BorderColor: =RGBA(89, 0, 0, 1)
+            Color: =RGBA(0, 0, 0, 1)
+            DisabledColor: =RGBA(166, 166, 166, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =70
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            PaddingLeft: =20
+            Size: =21
+            Text: ="Volunteer ID                             " & Coalesce(LoggedInUser.Title, "-")
+            Width: =Parent.Width
+            ZIndex: =4
+
+        Container7 As groupContainer.horizontalAutoLayoutContainer:
+            FillPortions: =0
+            Height: =70
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =40
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =4
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            ZIndex: =5
+
+            Label16 As label:
+                BorderColor: =RGBA(89, 0, 0, 1)
+                Color: =RGBA(0, 0, 0, 1)
+                DisabledColor: =RGBA(166, 166, 166, 1)
+                FontWeight: =FontWeight.Semibold
+                Height: =70
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                Size: =21
+                Text: ="Volunteer Status"
+                Width: =Parent.Width/ 2
+                ZIndex: =1
+
+            Button3 As button:
+                AutoDisableOnSelect: =false
+                BorderColor: =RGBA(164, 38, 44, 1)
+                BorderStyle: =BorderStyle.None
+                BorderThickness: =10000
+                Color: =RGBA(0, 0, 0, 1)
+                DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                DisabledColor: =RGBA(166, 166, 166, 1)
+                DisabledFill: =RGBA(244, 244, 244, 1)
+                DisplayMode: =DisplayMode.View
+                Fill: =RGBA(211, 211, 211, 1)
+                FontWeight: =FontWeight.Bold
+                Height: =45
+                HoverColor: =RGBA(255, 255, 255, 1)
+                HoverFill: =ColorFade(RGBA(164, 38, 44, 1), -20%)
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =16
+                LayoutMinWidth: =16
+                PaddingLeft: =10
+                RadiusBottomLeft: =40
+                RadiusBottomRight: =40
+                RadiusTopLeft: =40
+                RadiusTopRight: =40
+                Size: =18
+                Text: =Coalesce(varResponseStatus, SelectedIncident.Status.Value, "Accepted")
+                Width: =Parent.Width / 2 - 80
+                ZIndex: =2
+
+    info_icon As icon:
+        BorderColor: =RGBA(89, 0, 0, 1)
+        Color: =RGBA(116, 116, 116, 1)
+        DisabledBorderColor: =RGBA(166, 166, 166, 1)
+        DisabledColor: =RGBA(244, 244, 244, 1)
+        Height: =56
+        Icon: =Icon.Information
+        Width: =50
+        X: =65
+        Y: =310
+        ZIndex: =6
+

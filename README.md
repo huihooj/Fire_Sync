@@ -2,12 +2,13 @@
 
 FireSync is a Microsoft Power Apps Canvas app concept for ELEC1005 Assignment 2. It supports a volunteer fire brigade with incident reporting, availability tracking, captain assignment, equipment blocking, and role-based access.
 
-This repository contains the implementation handoff package that can be imported/recreated in Power Apps Studio, plus a runnable local prototype for quick UI and workflow review.
+This repository contains the implementation handoff package, the edited live Power Apps source, and a runnable local prototype for quick UI and workflow review.
 
 ## Repository Contents
 
 - `powerapp/BUILD_GUIDE.md` - exact Power Apps build steps, screen list, controls, and formulas.
 - `powerapp/formulas/` - Power Fx formulas for app startup, navigation, validation, incident creation, assignment, and response updates.
+- `powerapp/live-source/` - unpacked source from the latest FireSync Canvas app export.
 - `powerapp/screens/screen-inventory.md` - screen-by-screen mapping from Figma to Power Apps controls.
 - `sharepoint/schema.json` - SharePoint list schema for the five backend lists.
 - `sharepoint/sample-data/` - starter CSV rows for demo and testing.
@@ -15,9 +16,16 @@ This repository contains the implementation handoff package that can be imported
 - `docs/MonitorAccessibilityChecklist.md` - Monitor and accessibility evidence checklist.
 - `prototype/` - local browser prototype matching the Power Apps workflows and Figma visual direction.
 
-## Current Tooling Status
+## Current Build Status
 
-The local machine does not currently have the Power Platform CLI (`pac`) or GitHub CLI (`gh`) installed, so this implementation is delivered as source/design/formula files rather than a packed `.msapp`. Microsoft currently recommends source-controlling Canvas apps through Power Platform Git Integration or files under the extracted `.msapp` `Src` directory; older `pac canvas pack/unpack` commands are preview/deprecated.
+The latest exported app was unpacked, edited, packed, and unpack-verified with Power Platform CLI 2.7.4. Generated binary packages are kept out of Git and are available locally:
+
+- `D:\HUIHOOJ PLACE HELLO\USYD\ELEC1005\FireSync_PowerApp_FIXED.msapp`
+- `D:\HUIHOOJ PLACE HELLO\USYD\ELEC1005\FireSync_PowerApp_FIXED.zip`
+
+Use the `.zip` package to update the existing Power App through Power Apps import. Use the `.msapp` if opening directly in Power Apps Studio.
+
+The live exported app currently connects to three SharePoint lists: `Account details`, `Incident_1`, and `Assignment`. Equipment blocking is implemented as an in-app collection in `App.OnStart` so the unavailable-equipment rule can be demonstrated without changing the current SharePoint backend.
 
 Official references used:
 
@@ -38,14 +46,12 @@ The prototype uses in-memory/local browser state. The production Power Apps buil
 
 ## Power Apps Build Summary
 
-1. Create the five SharePoint lists from `sharepoint/schema.json`.
-2. Import the sample CSV rows into the corresponding lists.
-3. Create a phone Canvas app in Power Apps Studio.
-4. Add SharePoint data sources: `Users`, `Volunteers`, `Incidents`, `Assignments`, `Equipment`.
-5. Build the screens listed in `powerapp/screens/screen-inventory.md`.
-6. Apply formulas from `powerapp/formulas/`.
-7. Run Test Studio cases in `tests/TestStudioPlan.md`.
-8. Capture Monitor/accessibility evidence using `docs/MonitorAccessibilityChecklist.md`.
+1. Import `FireSync_PowerApp_FIXED.zip` into Power Apps and choose update for the existing FireSync app.
+2. Confirm the three SharePoint data sources reconnect: `Account details`, `Incident_1`, and `Assignment`.
+3. Open the app in Studio and run `App.OnStart`.
+4. Test volunteer sign in, availability update, incident report, assignment response, and captain assignment.
+5. Run Test Studio cases in `tests/TestStudioPlan.md`.
+6. Capture Monitor/accessibility evidence using `docs/MonitorAccessibilityChecklist.md`.
 
 ## Submission Notes
 

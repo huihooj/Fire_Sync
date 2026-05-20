@@ -1,0 +1,47 @@
+App As appinfo:
+    BackEnabled: =true
+    OnStart: |+
+        =Set(varFireSyncRed, ColorValue("#8B0000"));
+        Set(varFireSyncDarkRed, ColorValue("#590000"));
+        Set(varFireSyncSurface, ColorValue("#FFFFFF"));
+        Set(varFireSyncSoftRed, ColorValue("#FEE2E2"));
+        Set(varFireSyncInk, ColorValue("#2B2424"));
+        Set(varAuthMode, "signin");
+        Set(varShowAvailabilityPopup, false);
+        Set(varRespondPopup, false);
+        Set(varDeployError, Blank());
+        Set(varSelectedIncident, Blank());
+        Set(varSelectedVolunteer, Blank());
+        Set(varSelectedEquipment, Blank());
+        ClearCollect(
+            SydneyStreets,
+            {Street: "George St"},
+            {Street: "Pitt St"},
+            {Street: "King St"},
+            {Street: "Oxford St"},
+            {Street: "Harris St"},
+            {Street: "Elizabeth St"},
+            {Street: "Crown St"},
+            {Street: "York St"},
+            {Street: "Clarence St"},
+            {Street: "Castlereagh St"},
+            {Street: "Wattle St"}
+        );
+        ClearCollect(
+            colEquipment,
+            {EquipmentID: "EQ-001", Name: "Engine 2", Type: "Truck", ServiceStatus: "Available", AssignedIncidentID: Blank()},
+            {EquipmentID: "EQ-002", Name: "Pump Kit A", Type: "Pump", ServiceStatus: "Available", AssignedIncidentID: Blank()},
+            {EquipmentID: "EQ-003", Name: "Thermal Camera", Type: "Camera", ServiceStatus: "OutOfService", AssignedIncidentID: Blank()},
+            {EquipmentID: "EQ-004", Name: "Radio Pack 4", Type: "Comms", ServiceStatus: "Available", AssignedIncidentID: Blank()}
+        );
+        Set(USER_ID, CountRows('Account details'))
+        
+    Theme: =PowerAppsTheme
+
+    Host As hostControl.DefaultHostControlVariant:
+        OnCancel: =false
+        OnEdit: =false
+        OnNew: =false
+        OnSave: =false
+        OnView: =false
+
