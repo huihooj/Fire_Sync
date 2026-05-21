@@ -145,7 +145,22 @@
             =Notify("Incident could not be saved. Check required fields and your connection, then try again.", NotificationType.Error)
         OnSuccess: |
             =Notify("Incident saved with location details.", NotificationType.Success);
+            Set(varLastReportedIncident, 'Incident Form'.LastSubmit);
+            If(
+                !IsBlank(LoggedInUser),
+                Patch(
+                    Assignment,
+                    Defaults(Assignment),
+                    {
+                        Title: "Reporter - " & Coalesce(LoggedInUser.FullName, LoggedInUser.Title),
+                        IncidentID: {Id: 'Incident Form'.LastSubmit.ID, Value: 'Incident Form'.LastSubmit.Title},
+                        Volunteer: {Id: LoggedInUser.ID, Value: LoggedInUser.Title},
+                        Status: {Value: "Pending"}
+                    }
+                )
+            );
             Refresh(Incident_1);
+            Refresh(Assignment);
             ResetForm('Incident Form');
             Navigate('Volunteer Homepage', ScreenTransition.Fade)
         Width: =640

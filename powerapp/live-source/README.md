@@ -24,7 +24,7 @@ This folder contains the edited Canvas app source from the latest exported FireS
 
 The packaged files are generated locally and ignored by Git:
 
-- `D:\HUIHOOJ PLACE HELLO\USYD\ELEC1005\FireSync_PowerApp_FIGMA_FULL_v3.msapp`
-- `D:\HUIHOOJ PLACE HELLO\USYD\ELEC1005\FireSync_PowerApp_FIGMA_FULL_v3.zip`
+- `D:\HUIHOOJ PLACE HELLO\USYD\ELEC1005\FireSync_PowerApp_FIGMA_FULL_v4.msapp`
+- `D:\HUIHOOJ PLACE HELLO\USYD\ELEC1005\FireSync_PowerApp_FIGMA_FULL_v4.zip`
 
 The source was successfully packed and unpacked with Power Platform CLI 2.7.4 on 2026-05-21.

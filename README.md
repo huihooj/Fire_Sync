@@ -20,8 +20,8 @@ This repository contains the implementation handoff package, the edited live Pow
 
 The latest exported app was unpacked, edited, packed, and unpack-verified with Power Platform CLI 2.7.4. Generated binary packages are kept out of Git and are available locally:
 
-- `D:\HUIHOOJ PLACE HELLO\USYD\ELEC1005\FireSync_PowerApp_FIGMA_FULL_v3.msapp`
-- `D:\HUIHOOJ PLACE HELLO\USYD\ELEC1005\FireSync_PowerApp_FIGMA_FULL_v3.zip`
+- `D:\HUIHOOJ PLACE HELLO\USYD\ELEC1005\FireSync_PowerApp_FIGMA_FULL_v4.msapp`
+- `D:\HUIHOOJ PLACE HELLO\USYD\ELEC1005\FireSync_PowerApp_FIGMA_FULL_v4.zip`
 
 Use the `.zip` package to update the existing Power App through Power Apps import. Use the `.msapp` if opening directly in Power Apps Studio.
 
@@ -46,7 +46,7 @@ The prototype uses in-memory/local browser state. The production Power Apps buil
 
 ## Power Apps Build Summary
 
-1. Import `FireSync_PowerApp_FIGMA_FULL_v3.zip` into Power Apps and choose create-as-new for a safe test app, or update only after the test app is verified.
+1. Import `FireSync_PowerApp_FIGMA_FULL_v4.zip` into Power Apps and choose create-as-new for a safe test app, or update only after the test app is verified.
 2. Confirm the three SharePoint data sources reconnect: `Account details`, `Incident_1`, and `Assignment`.
 3. Open the app in Studio and run `App.OnStart`.
 4. Test volunteer sign in, availability update, incident report, assignment response, and captain assignment.
