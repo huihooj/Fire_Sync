@@ -1,0 +1,168 @@
+"'Role Selection' As screen":
+    Fill: =RGBA(245, 245, 245, 1)
+    LoadingSpinnerColor: =RGBA(164, 38, 44, 1)
+
+    RoleBack As icon.ArrowLeft:
+        Color: =RGBA(89, 0, 0, 1)
+        Height: =50
+        Icon: =Icon.ArrowLeft
+        OnSelect: =Navigate('Sign in/ sign up', ScreenTransition.Fade)
+        Width: =50
+        X: =28
+        Y: =38
+        ZIndex: =1
+
+    RoleLogo As button:
+        BorderThickness: =0
+        Color: =RGBA(255, 255, 255, 1)
+        DisplayMode: =DisplayMode.View
+        Fill: =RGBA(164, 38, 44, 1)
+        Font: =Font.'Lato Black'
+        FontWeight: =FontWeight.Bold
+        Height: =96
+        RadiusBottomLeft: =48
+        RadiusBottomRight: =48
+        RadiusTopLeft: =48
+        RadiusTopRight: =48
+        Size: =30
+        Text: ="FireSync"
+        Width: =320
+        X: =160
+        Y: =110
+        ZIndex: =2
+
+    RoleTitle As label:
+        Align: =Align.Center
+        Color: =RGBA(43, 36, 36, 1)
+        FontWeight: =FontWeight.Bold
+        Height: =70
+        Size: =30
+        Text: ="Choose your role"
+        Width: =560
+        X: =40
+        Y: =255
+        ZIndex: =3
+
+    RoleSubtitle As label:
+        Align: =Align.Center
+        Color: =RGBA(91, 64, 60, 1)
+        Height: =60
+        Size: =16
+        Text: ="Signed in as " & Coalesce(LoggedInUser.FullName, LoggedInUser.Email, "user")
+        Width: =560
+        X: =40
+        Y: =320
+        ZIndex: =4
+
+    VolunteerRoleCard As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =RGBA(255, 255, 255, 1)
+        Height: =210
+        RadiusBottomLeft: =20
+        RadiusBottomRight: =20
+        RadiusTopLeft: =20
+        RadiusTopRight: =20
+        Width: =560
+        X: =40
+        Y: =420
+        ZIndex: =5
+
+        VolunteerRoleTitle As label:
+            Color: =RGBA(139, 0, 0, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =52
+            Size: =27
+            Text: ="Volunteer"
+            Width: =360
+            X: =28
+            Y: =25
+            ZIndex: =1
+
+        VolunteerRoleText As label:
+            Color: =RGBA(91, 64, 60, 1)
+            Height: =70
+            Size: =15
+            Text: ="Report incidents, update availability, and respond to assignments."
+            Width: =380
+            X: =28
+            Y: =82
+            ZIndex: =2
+
+        VolunteerRoleButton As button:
+            BorderThickness: =0
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(139, 0, 0, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =58
+            OnSelect: |-
+                =Set(varSelectedRole, "Volunteer");
+                Navigate('Volunteer Homepage', ScreenTransition.Fade)
+            RadiusBottomLeft: =29
+            RadiusBottomRight: =29
+            RadiusTopLeft: =29
+            RadiusTopRight: =29
+            Size: =18
+            Text: ="Continue"
+            Width: =160
+            X: =370
+            Y: =130
+            ZIndex: =3
+
+    CaptainRoleCard As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =RGBA(255, 255, 255, 1)
+        Height: =210
+        RadiusBottomLeft: =20
+        RadiusBottomRight: =20
+        RadiusTopLeft: =20
+        RadiusTopRight: =20
+        Width: =560
+        X: =40
+        Y: =665
+        ZIndex: =6
+
+        CaptainRoleTitle As label:
+            Color: =RGBA(139, 0, 0, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =52
+            Size: =27
+            Text: ="Captain"
+            Width: =360
+            X: =28
+            Y: =25
+            ZIndex: =1
+
+        CaptainRoleText As label:
+            Color: =RGBA(91, 64, 60, 1)
+            Height: =70
+            Size: =15
+            Text: ="Review incidents, assign available volunteers, and track response status."
+            Width: =380
+            X: =28
+            Y: =82
+            ZIndex: =2
+
+        CaptainRoleButton As button:
+            BorderThickness: =0
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(139, 0, 0, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =58
+            OnSelect: |-
+                =If(
+                    Coalesce(LoggedInUser.Role.Value, "Volunteer") <> "Captain",
+                    Notify("Access denied: your account is not a Captain account.", NotificationType.Error),
+                    Set(varSelectedRole, "Captain");
+                    Navigate('Captain ID Entry', ScreenTransition.Fade)
+                )
+            RadiusBottomLeft: =29
+            RadiusBottomRight: =29
+            RadiusTopLeft: =29
+            RadiusTopRight: =29
+            Size: =18
+            Text: ="Verify"
+            Width: =160
+            X: =370
+            Y: =130
+            ZIndex: =3
+

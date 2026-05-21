@@ -5,19 +5,23 @@
         =Refresh(Incident_1);
         Refresh(Assignment);
         Refresh('Account details');
+        ClearCollect(colIncidentsRaw, Incident_1);
+        ClearCollect(colAccountsRaw, 'Account details');
+        ClearCollect(colAssignmentsRaw, Assignment);
+        ClearCollect(colActiveIncidents, Filter(colIncidentsRaw, IsBlank(Status.Value) || Status.Value <> "Resolved"));
+        ClearCollect(colAvailableCrew, Filter(colAccountsRaw, Availability.Value = "Available" && Coalesce(Role.Value, "Volunteer") <> "Captain"));
+        ClearCollect(colPendingAssignments, Filter(colAssignmentsRaw, Status.Value = "Pending"));
         If(
             IsBlank(LoggedInUser),
-            Notify("Please sign in before opening the captain dashboard.", NotificationType.Error);
-            Navigate('Sign in/ sign up', ScreenTransition.Fade),
+            Notify("Please sign in before opening the captain dashboard.", NotificationType.Error),
             If(
                 Coalesce(LoggedInUser.Role.Value, "Volunteer") <> "Captain",
-                Notify("Access denied: this dashboard is for captains only.", NotificationType.Error);
-                Navigate('Volunteer Homepage', ScreenTransition.Fade)
+                Notify("Access denied: this dashboard is for captains only.", NotificationType.Error)
             )
         );
         Set(varDeployError, Blank());
-        Set(varSelectedIncident, First(Filter(Incident_1, IsBlank(Status.Value) || Status.Value <> "Resolved")));
-        Set(varSelectedVolunteer, First(Filter('Account details', Availability.Value = "Available" && Coalesce(Role.Value, "Volunteer") <> "Captain")))
+        Set(varSelectedIncident, First(colActiveIncidents));
+        Set(varSelectedVolunteer, First(colAvailableCrew))
 
     CaptainHeader As groupContainer.manualLayoutContainer:
         DropShadow: =DropShadow.Light
@@ -105,7 +109,7 @@
             FontWeight: =FontWeight.Bold
             Height: =46
             Size: =30
-            Text: =CountRows(Filter(Incident_1, IsBlank(Status.Value) || Status.Value <> "Resolved"))
+            Text: =CountRows(colActiveIncidents)
             Width: =180
             Y: =12
             ZIndex: =1
@@ -139,7 +143,7 @@
             FontWeight: =FontWeight.Bold
             Height: =46
             Size: =30
-            Text: =CountRows(Filter('Account details', Availability.Value = "Available" && Coalesce(Role.Value, "Volunteer") <> "Captain"))
+            Text: =CountRows(colAvailableCrew)
             Width: =180
             Y: =12
             ZIndex: =1
@@ -173,7 +177,7 @@
             FontWeight: =FontWeight.Bold
             Height: =46
             Size: =30
-            Text: =CountRows(Filter(Assignment, Status.Value = "Pending"))
+            Text: =CountRows(colPendingAssignments)
             Width: =180
             Y: =12
             ZIndex: =1
@@ -203,7 +207,7 @@
         BorderColor: =RGBA(89, 0, 0, 1)
         DelayItemLoading: =true
         Height: =270
-        Items: =Filter(Incident_1, IsBlank(Status.Value) || Status.Value <> "Resolved")
+        Items: =colActiveIncidents
         Layout: =Layout.Vertical
         LoadingSpinner: =LoadingSpinner.Data
         TemplatePadding: =8
@@ -216,7 +220,9 @@
         CaptainIncidentBg As rectangle:
             Fill: =If(!IsBlank(varSelectedIncident) && varSelectedIncident.ID = ThisItem.ID, RGBA(254, 226, 226, 1), RGBA(255, 255, 255, 1))
             Height: =82
-            OnSelect: =Set(varSelectedIncident, ThisItem)
+            OnSelect: |-
+                =Set(varSelectedIncident, ThisItem);
+                Navigate('Incident Detail (Captain)', ScreenTransition.Fade)
             Width: =Parent.TemplateWidth
             ZIndex: =1
 
@@ -224,7 +230,9 @@
             Color: =RGBA(43, 36, 36, 1)
             FontWeight: =FontWeight.Bold
             Height: =30
-            OnSelect: =Set(varSelectedIncident, ThisItem)
+            OnSelect: |-
+                =Set(varSelectedIncident, ThisItem);
+                Navigate('Incident Detail (Captain)', ScreenTransition.Fade)
             Size: =17
             Text: =ThisItem.Title
             Width: =300
@@ -235,7 +243,9 @@
         CaptainIncidentMeta As label:
             Color: =RGBA(91, 64, 60, 1)
             Height: =26
-            OnSelect: =Set(varSelectedIncident, ThisItem)
+            OnSelect: |-
+                =Set(varSelectedIncident, ThisItem);
+                Navigate('Incident Detail (Captain)', ScreenTransition.Fade)
             Size: =13
             Text: =Coalesce(ThisItem.Address, "No location") & " | " & Coalesce(ThisItem.Class.Value, "Class ?") & " | " & Coalesce(ThisItem.Structure.Value, "Structure ?")
             Width: =410
@@ -271,13 +281,15 @@
             Height: =32
             HoverColor: =RGBA(255, 255, 255, 1)
             HoverFill: =RGBA(139, 0, 0, 1)
-            OnSelect: =Set(varSelectedIncident, ThisItem)
+            OnSelect: |-
+                =Set(varSelectedIncident, ThisItem);
+                Navigate('Incident Detail (Captain)', ScreenTransition.Fade)
             RadiusBottomLeft: =16
             RadiusBottomRight: =16
             RadiusTopLeft: =16
             RadiusTopRight: =16
             Size: =12
-            Text: =If(!IsBlank(varSelectedIncident) && varSelectedIncident.ID = ThisItem.ID, "Selected", "Select")
+            Text: =If(!IsBlank(varSelectedIncident) && varSelectedIncident.ID = ThisItem.ID, "Selected", "Details")
             Width: =120
             X: =438
             Y: =46
@@ -308,7 +320,7 @@
         BorderColor: =RGBA(89, 0, 0, 1)
         DelayItemLoading: =true
         Height: =190
-        Items: =Filter('Account details', Availability.Value = "Available" && Coalesce(Role.Value, "Volunteer") <> "Captain")
+        Items: =colAvailableCrew
         Layout: =Layout.Vertical
         LoadingSpinner: =LoadingSpinner.Data
         TemplatePadding: =8
@@ -492,11 +504,6 @@
                                 Status: {Value: "Pending"}
                             }
                         );
-                        Patch(
-                            colEquipment,
-                            ddCaptainEquipment.Selected,
-                            {AssignedIncidentID: varSelectedIncident.Title}
-                        );
                         Refresh(Assignment);
                         Set(varDeployError, Blank());
                         Notify("Assignment sent. Response status is now Pending.", NotificationType.Success)
@@ -524,4 +531,3 @@
             X: =285
             Y: =166
             ZIndex: =7
-

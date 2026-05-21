@@ -135,9 +135,13 @@
   },
   "ScreenOrder": [
     "Sign in/ sign up",
+    "Role Selection",
     "Volunteer Homepage",
     "New Incident Report",
-    "Incident_info",
-    "Captain Homescreen"
+    "Now Enrolling",
+    "Captain ID Entry",
+    "Captain Homescreen",
+    "Incident Detail (Captain)",
+    "Assign Volunteers"
   ]
 }

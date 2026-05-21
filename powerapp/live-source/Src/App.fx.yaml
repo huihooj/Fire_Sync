@@ -10,9 +10,6 @@ App As appinfo:
         Set(varShowAvailabilityPopup, false);
         Set(varRespondPopup, false);
         Set(varDeployError, Blank());
-        Set(varSelectedIncident, Blank());
-        Set(varSelectedVolunteer, Blank());
-        Set(varSelectedEquipment, Blank());
         ClearCollect(
             SydneyStreets,
             {Street: "George St"},
@@ -34,6 +31,15 @@ App As appinfo:
             {EquipmentID: "EQ-003", Name: "Thermal Camera", Type: "Camera", ServiceStatus: "OutOfService", AssignedIncidentID: Blank()},
             {EquipmentID: "EQ-004", Name: "Radio Pack 4", Type: "Comms", ServiceStatus: "Available", AssignedIncidentID: Blank()}
         );
+        ClearCollect(colIncidentsRaw, Incident_1);
+        ClearCollect(colAccountsRaw, 'Account details');
+        ClearCollect(colAssignmentsRaw, Assignment);
+        ClearCollect(colActiveIncidents, Filter(colIncidentsRaw, IsBlank(Status.Value) || Status.Value <> "Resolved"));
+        ClearCollect(colAvailableCrew, Filter(colAccountsRaw, Availability.Value = "Available" && Coalesce(Role.Value, "Volunteer") <> "Captain"));
+        ClearCollect(colPendingAssignments, Filter(colAssignmentsRaw, Status.Value = "Pending"));
+        Set(varSelectedIncident, First(colActiveIncidents));
+        Set(varSelectedVolunteer, First(colAvailableCrew));
+        Set(varSelectedEquipment, First(colEquipment));
         Set(USER_ID, CountRows('Account details'))
         
     Theme: =PowerAppsTheme

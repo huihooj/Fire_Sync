@@ -550,7 +550,8 @@
             LayoutMinHeight: =16
             LayoutMinWidth: =16
             OnSelect: |
-                =Patch(
+                =Set(varSelectedAssignment, 'Incidents gallery'.Selected);
+                Patch(
                     Assignment,
                     'Incidents gallery'.Selected,
                     { Status: { Value: "Accepted" } }
@@ -560,7 +561,7 @@
                 Set(varResponseStatus, "Accepted");
                 Set(varRespondPopup, false);
                 Navigate(
-                    Incident_info,
+                    'Now Enrolling',
                     ScreenTransition.Fade,
                     { SelectedIncident: 'Incidents gallery'.Selected }
                 )

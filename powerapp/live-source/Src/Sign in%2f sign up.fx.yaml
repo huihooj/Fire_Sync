@@ -330,11 +330,7 @@
                             Notify("Invalid username/email or password.", NotificationType.Error),
                             Set(varAvailability, Coalesce(LoggedInUser.Availability.Value, "Unavailable"));
                             Notify("Signed in as " & Coalesce(LoggedInUser.Role.Value, "Volunteer"), NotificationType.Success);
-                            If(
-                                Coalesce(LoggedInUser.Role.Value, "Volunteer") = "Captain",
-                                Navigate('Captain Homescreen', ScreenTransition.Fade),
-                                Navigate('Volunteer Homepage', ScreenTransition.Fade)
-                            )
+                            Navigate('Role Selection', ScreenTransition.Fade)
                         )
                     )
                 PressedBorderColor: =
